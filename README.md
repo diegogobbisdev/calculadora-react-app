@@ -1,70 +1,118 @@
-# Getting Started with Create React App
+# Calculadora - Meu primeiro codigo em React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Sobre este projeto
+Este projeto e a minha primeira calculadora feita com React.
+A ideia foi aprender na pratica como criar componentes, controlar estado e montar uma interface funcional com botoes e visor.
 
-## Available Scripts
+## Como tudo comecou
+No inicio, o projeto foi criado para eu entender a base de um app React:
+- como o codigo comeca no arquivo principal
+- como um componente App organiza a tela
+- como separar partes menores em componentes reutilizaveis
 
-In the project directory, you can run:
+Primeiro eu estruturei a tela da calculadora e so depois fui colocando a logica dos botoes.
+A cada etapa, fui testando, corrigindo erros e melhorando o codigo.
 
-### `npm start`
+## Estrutura do codigo
+A aplicacao foi organizada assim:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- src/index.js: ponto de entrada da aplicacao
+- src/App.js: componente principal com a logica da calculadora
+- src/styles.js: estilos gerais da tela
+- src/components/Input/index.js: componente do visor
+- src/components/Input/styles.js: estilo do visor
+- src/components/Button/index.js: componente de botao
+- src/components/Button/styles.js: estilo dos botoes
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Como a aplicacao inicia
+No arquivo src/index.js, o React cria a raiz da aplicacao e renderiza:
+- estilos globais
+- componente App
 
-### `npm test`
+Ou seja, tudo comeca no index e segue para o App.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Como montei a interface
+No App eu usei:
+- Container para centralizar tudo na tela
+- Content para ser o corpo da calculadora
+- Input para mostrar o valor atual no visor
+- Rows para organizar os botoes em linhas
 
-### `npm run build`
+Assim consegui reproduzir o formato de uma calculadora comum.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Estados usados na calculadora
+No App foram criados 3 estados principais:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. currentNumber
+Guarda o numero atual que aparece no visor.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. firstNumber
+Guarda o primeiro numero quando uma operacao e escolhida.
 
-### `npm run eject`
+3. operation
+Guarda qual operacao foi selecionada, como + ou -.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Esses 3 estados foram a base para controlar os calculos.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Funcoes implementadas
+### handleOnClear
+Limpa todos os estados e volta para o estado inicial.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### handleAddNumber
+Adiciona numeros no visor.
+Tambem evita que o numero comece com varios zeros.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### handleSumNumbers
+Controla a soma em duas etapas:
+- primeiro clique no + guarda o primeiro numero
+- segundo momento soma com o numero atual
 
-## Learn More
+### handleMinusNumbers
+Mesma ideia da soma, mas fazendo subtracao.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### handleEquals
+Verifica a operacao salva e chama a funcao correta para finalizar o calculo.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Componentes criados por mim
+### Input
+Recebe o valor por props e exibe no visor da calculadora.
 
-### Code Splitting
+### Button
+Recebe:
+- label: texto do botao
+- onClick: funcao que roda ao clicar
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Com isso, cada botao pode ter um comportamento diferente sem repetir codigo.
 
-### Analyzing the Bundle Size
+## Como terminei o projeto
+Eu finalizei a primeira versao com:
+- visor funcionando
+- botoes numericos funcionando
+- operacoes de soma e subtracao
+- botao de limpar
+- botao igual para calcular resultado
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+O principal objetivo foi completar um fluxo real de calculadora e entender bem o React basico.
 
-### Making a Progressive Web App
+## O que aprendi nesse primeiro codigo
+- Criar componentes reutilizaveis
+- Usar useState para controlar dados
+- Passar funcoes por props
+- Organizar layout com styled-components
+- Corrigir erros de sintaxe e imports
+- Evoluir o codigo por pequenas etapas
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Como executar o projeto
+Na pasta do projeto, rode:
 
-### Advanced Configuration
+npm install
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Para gerar build de producao:
 
-### Deployment
+npm run build
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Conclusao
+Esse projeto marca meu inicio no React.
+Mais do que "fazer funcionar", ele me ajudou a entender o raciocinio de componentes, estado e eventos.
+Foi o primeiro passo para construir aplicacoes maiores com mais seguranca.
